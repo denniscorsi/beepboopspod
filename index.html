@@ -48,31 +48,49 @@
       width: min(84vw, 520px, 52vh);
       height: auto;
     }
+    /* ---------- Latest episode ---------- */
     .latest {
-      width: min(100%, 40rem);
+      width: min(100%, 42rem);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.9rem;
-      padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1rem, 4vw, 2.5rem);
+      gap: 1rem;
+      padding: clamp(0.75rem, 2.5vw, 1rem) clamp(0.75rem, 2.5vw, 1rem) clamp(1.5rem, 4vw, 2.25rem);
       border: 2px solid var(--yellow);
       background: rgba(255, 241, 163, 0.04);
       box-shadow: 0 0 22px rgba(255, 224, 89, 0.18), inset 0 0 22px rgba(255, 224, 89, 0.06);
     }
+    .latest .cover {
+      display: block;
+      width: 100%;
+      line-height: 0;
+    }
+    .latest .cover img {
+      width: 100%;
+      height: auto;
+    }
     .latest .label {
-      font-size: clamp(0.85rem, 2.4vw, 1.1rem);
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
+      margin-top: 0.4rem;
+      font-size: clamp(0.8rem, 2.2vw, 1rem);
+      letter-spacing: 0.25em;
     }
     .latest .episode {
-      max-width: 15ch;
+      max-width: 18ch;
       font-family: inherit;
       font-weight: normal;
-      font-size: clamp(1.6rem, 6.5vw, 3rem);
+      font-size: clamp(1.5rem, 5.5vw, 2.6rem);
       line-height: 1.15;
       color: var(--yellow);
       text-shadow: 0 0 18px var(--glow), 0 0 4px var(--glow);
       letter-spacing: 0.06em;
+    }
+    .latest .summary {
+      max-width: 34rem;
+      padding: 0 clamp(0.25rem, 3vw, 1.5rem);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+      line-height: 1.6;
+      color: var(--text);
     }
     .latest .links {
       margin-top: 0.4rem;
@@ -94,6 +112,78 @@
     .latest .links a:focus-visible {
       background: var(--yellow);
       color: var(--bg);
+    }
+
+    /* ---------- Past episodes ---------- */
+    .past {
+      width: min(100%, 42rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .past h2 {
+      font-weight: normal;
+      font-size: clamp(1rem, 2.6vw, 1.2rem);
+      letter-spacing: 0.25em;
+      color: var(--cyan);
+    }
+    .past ol {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .past li {
+      display: grid;
+      grid-template-columns: 14rem 1fr;
+      align-items: center;
+      gap: 1rem 1.25rem;
+      padding: 0.75rem;
+      border: 2px solid rgba(60, 216, 255, 0.35);
+      text-align: left;
+    }
+    .past .thumb { display: block; line-height: 0; }
+    .past .thumb img { width: 100%; height: auto; }
+    .past .meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text);
+      opacity: 0.8;
+    }
+    .past h3 {
+      margin: 0.3rem 0 0.7rem;
+      font-weight: normal;
+      font-size: clamp(1rem, 2.6vw, 1.2rem);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+    }
+    .past .watch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      list-style: none;
+      padding: 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+    .past .watch li { display: block; padding: 0; border: 0; }
+    .past .watch a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+      text-decoration-color: rgba(60, 216, 255, 0.45);
+    }
+    .past .watch a:hover,
+    .past .watch a:focus-visible {
+      color: var(--yellow);
+      text-decoration-color: var(--yellow);
+      outline: none;
+    }
+    @media (max-width: 30rem) {
+      .past li { grid-template-columns: 1fr; }
     }
     .cadence {
       font-size: clamp(0.75rem, 2vw, 0.9rem);
@@ -138,15 +228,38 @@
 <body>
   <h1><img src="title.svg" alt="Beep Boops" width="1163" height="983"></h1>
   <section class="latest" aria-labelledby="latest-title">
-    <p class="label">Latest Episode · EP 01</p>
-    <h2 class="episode" id="latest-title">70% Chance of Apocalypse</h2>
+    <a class="cover" href="https://youtu.be/aEfNUvs7Ack" rel="noopener" target="_blank" aria-label="Watch Infinite Caviar and the Meaning of Life on YouTube">
+      <img src="episodes/ep02-hosts.jpg" alt="Brad, Blake Lee and Dennis mid-conversation" width="1200" height="384">
+    </a>
+    <p class="label">Latest episode · EP 02</p>
+    <h2 class="episode" id="latest-title">Infinite Caviar and the Meaning of Life</h2>
+    <p class="summary">If AI makes work optional, what are we for? Dennis can't wait for jobs to disappear, Brad thinks money is a little gross, and Blake Lee wants to know who gets the caviar.</p>
     <ul class="links" aria-label="Listen to the latest episode">
-      <li><a href="https://youtu.be/trUWGrYXVSI" rel="noopener" target="_blank">Watch on YouTube</a></li>
-      <li><a href="https://open.spotify.com/episode/3HB4vNTimj4wCmarigq8BW" rel="noopener" target="_blank">Listen on Spotify</a></li>
-      <li><a href="https://podcasts.apple.com/us/podcast/70-chance-of-apocalypse/id6835131270?i=1000803117499" rel="noopener" target="_blank">Listen on Apple Podcasts</a></li>
+      <li><a href="https://youtu.be/aEfNUvs7Ack" rel="noopener" target="_blank">Watch on YouTube</a></li>
+      <li><a href="https://open.spotify.com/episode/61Og0SDrGZ9vLRHdGE1Vyr" rel="noopener" target="_blank">Listen on Spotify</a></li>
+      <li><a href="https://podcasts.apple.com/us/podcast/infinite-caviar-and-the-meaning-of-life/id6835131270?i=1000805694845" rel="noopener" target="_blank">Listen on Apple Podcasts</a></li>
     </ul>
   </section>
   <p class="cadence">New episodes every other Friday</p>
+  <section class="past" aria-labelledby="past-title">
+    <h2 id="past-title">Past episodes</h2>
+    <ol>
+      <li>
+        <a class="thumb" href="https://youtu.be/trUWGrYXVSI" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="episodes/ep01-hosts.jpg" alt="" width="1200" height="384" loading="lazy">
+        </a>
+        <div>
+          <p class="meta">EP 01 · Nov 20, 2026</p>
+          <h3>70% Chance of Apocalypse</h3>
+          <ul class="watch" aria-label="Listen to 70% Chance of Apocalypse">
+            <li><a href="https://youtu.be/trUWGrYXVSI" rel="noopener" target="_blank">YouTube</a></li>
+            <li><a href="https://open.spotify.com/episode/3HB4vNTimj4wCmarigq8BW" rel="noopener" target="_blank">Spotify</a></li>
+            <li><a href="https://podcasts.apple.com/us/podcast/70-chance-of-apocalypse/id6835131270?i=1000803117499" rel="noopener" target="_blank">Apple Podcasts</a></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
   <p class="about">Three friends debate AI and the future of humanity. Dennis believes AI is going to save the world, Brad thinks it's an existential disaster, and Blake Lee is caught in the middle. Beep Boops is a show about consciousness, culture, technology, capitalism and what it means to be human while we careen toward a wild new world.</p>
   <ul class="links" aria-label="Beep Boops elsewhere">
     <li><a href="https://podcasts.apple.com/us/podcast/beep-boops/id6835131270" rel="noopener" target="_blank">Apple Podcasts</a></li>
